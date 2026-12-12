@@ -57,7 +57,7 @@ export default function DoctorSite() {
             {site.sample && <span className="tag">নমুনা প্রোফাইল</span>}
             <h1>{site.name}</h1>
             <div className="degrees">{site.degrees}</div>
-            <div className="specialty-line">{site.specialty}{site.designation ? ` · ${site.designation}` : ''}</div>
+            <div className="specialty-line">{site.specialty}{site.designation && site.designation !== site.specialty ? ` · ${site.designation}` : ''}</div>
             {site.workplace && <div className="workplace">{site.workplace}</div>}
             {site.rating ? <div className="hero-rating"><Stars value={site.rating} count={site.ratingCount} /></div> : null}
             <div className="trust-row">

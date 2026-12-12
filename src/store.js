@@ -41,7 +41,7 @@ const SAMPLE_SITES = [
   {
     id: 's2', kind: 'doctor', slug: 'dr-sample-child', sample: true, theme: 'green',
     name: 'ডাঃ নমুনা আক্তার', degrees: 'এমবিবিএস, ডিসিএইচ',
-    designation: 'শিশু রোগ বিশেষজ্ঞ', specialty: 'শিশু রোগ বিশেষজ্ঞ',
+    designation: 'কনসালটেন্ট, শিশু বিভাগ', specialty: 'শিশু রোগ বিশেষজ্ঞ',
     workplace: 'নমুনা শিশু হাসপাতাল, বগুড়া', bmdc: 'A-00001', verified: false,
     experienceYears: 8, phone: '01700000003', whatsapp: '',
     about: 'এটি একটি নমুনা প্রোফাইল। নবজাতক ও শিশুদের জ্বর, ঠান্ডা-কাশি, পুষ্টি ও টিকা নিয়ে পরামর্শ দেন। বাবা-মাকে শিশুর যত্নের সহজ নিয়ম বুঝিয়ে দেন।',
