@@ -68,7 +68,7 @@ const SAMPLE_SITES = [
     ],
   },
   {
-    id: 's3', kind: 'clinic', slug: 'sample-clinic', sample: true, theme: 'navy',
+    id: 's3', kind: 'clinic', slug: 'sample-clinic', sample: true, demo: true, theme: 'navy',
     name: 'নমুনা হেলথ কেয়ার ক্লিনিক', tagline: 'বিশেষজ্ঞ ডাক্তারের সিরিয়াল আর পরীক্ষা এক জায়গায়',
     address: 'থানা রোড, বগুড়া', phone: '01700000005', hours: 'প্রতিদিন সকাল ৯টা – রাত ১০টা',
     about: 'এটি একটি নমুনা ক্লিনিক। এখানে বিশেষজ্ঞ ডাক্তারদের চেম্বার, প্যাথলজি, আল্ট্রাসনোগ্রাম আর এক্স-রের ব্যবস্থা আছে। রিপোর্ট সাধারণত একই দিনে দেওয়া হয়।',
@@ -98,10 +98,10 @@ const SAMPLE_SITES = [
       { q: 'অনলাইনে সিরিয়াল নিলে কি টাকা লাগে?', a: 'না। ফি রিসেপশনে দেবেন।' },
     ],
     doctors: [
-      { id: 'd1', name: 'ডাঃ নমুনা হোসেন', degrees: 'এমবিবিএস, এমএস (অর্থো)', specialty: 'হাড় ও জোড়া বিশেষজ্ঞ', dept: 'হাড় ও জোড়া', days: [6, 1, 3], start: '16:00', end: '20:00', fee: 700, dailyLimit: 25, avgMinutes: 10, room: '১০২' },
-      { id: 'd2', name: 'ডাঃ নমুনা খাতুন', degrees: 'এমবিবিএস, এফসিপিএস (গাইনি)', specialty: 'গাইনি ও প্রসূতি বিশেষজ্ঞ', dept: 'গাইনি', days: [0, 2, 4], start: '15:00', end: '19:00', fee: 700, dailyLimit: 20, avgMinutes: 12, room: '১০৪' },
-      { id: 'd3', name: 'ডাঃ নমুনা ইসলাম', degrees: 'এমবিবিএস', specialty: 'সাধারণ চিকিৎসক', dept: 'সাধারণ', days: [0, 1, 2, 3, 4, 5, 6], start: '09:00', end: '13:00', fee: 300, dailyLimit: 40, avgMinutes: 6, room: '১০১' },
-      { id: 'd4', name: 'ডাঃ নমুনা সরকার', degrees: 'এমবিবিএস, ডিসিএইচ', specialty: 'শিশু রোগ বিশেষজ্ঞ', dept: 'শিশু', days: [6, 0, 1, 2, 3], start: '17:00', end: '21:00', fee: 600, dailyLimit: 25, avgMinutes: 9, room: '১০৩' },
+      { id: 'd1', name: 'ডাঃ রফিকুল আলম', photo: import.meta.env.BASE_URL + 'demo/ortho.jpg', profile: 'dr-demo-ortho', degrees: 'এমবিবিএস, এমএস (অর্থো)', specialty: 'হাড় ও জোড়া বিশেষজ্ঞ', dept: 'হাড় ও জোড়া', days: [6, 1, 3], start: '16:00', end: '20:00', fee: 700, dailyLimit: 25, avgMinutes: 10, room: '১০২' },
+      { id: 'd2', name: 'ডাঃ শারমিন সুলতানা', photo: import.meta.env.BASE_URL + 'demo/gynae.jpg', profile: 'dr-demo-gynae', degrees: 'এমবিবিএস, এফসিপিএস (গাইনি)', specialty: 'গাইনি ও প্রসূতি বিশেষজ্ঞ', dept: 'গাইনি', days: [0, 2, 4], start: '15:00', end: '19:00', fee: 700, dailyLimit: 20, avgMinutes: 12, room: '১০৪' },
+      { id: 'd3', name: 'ডাঃ মাহমুদুল হাসান', photo: import.meta.env.BASE_URL + 'demo/medicine.jpg', profile: 'dr-sample-medicine', degrees: 'এমবিবিএস, এফসিপিএস (মেডিসিন)', specialty: 'মেডিসিন ও ডায়াবেটিস বিশেষজ্ঞ', dept: 'মেডিসিন', days: [0, 1, 2, 3, 4, 5, 6], start: '09:00', end: '13:00', fee: 300, dailyLimit: 40, avgMinutes: 6, room: '১০১' },
+      { id: 'd4', name: 'ডাঃ নুসরাত জাহান', photo: import.meta.env.BASE_URL + 'demo/child.jpg', profile: 'dr-sample-child', degrees: 'এমবিবিএস, ডিসিএইচ', specialty: 'শিশু রোগ বিশেষজ্ঞ', dept: 'শিশু', days: [6, 0, 1, 2, 3], start: '17:00', end: '21:00', fee: 600, dailyLimit: 25, avgMinutes: 9, room: '১০৩' },
     ],
   },
 ]
