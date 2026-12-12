@@ -2,6 +2,8 @@ import { Link } from 'react-router-dom'
 import Layout from '../components/Layout.jsx'
 import { PLATFORM_NAME, PLANS } from '../config.js'
 import { Faqs } from '../components/Bits.jsx'
+import { listSites } from '../store.js'
+import { CATEGORIES } from '../sampleDoctors.js'
 
 const BN = '০১২৩৪৫৬৭৮৯'
 const DAYS = ['রবি', 'সোম', 'মঙ্গল', 'বুধ', 'বৃহঃ', 'শুক্র', 'শনি']
@@ -48,16 +50,16 @@ export default function Home() {
             <p className="lead">১০ মিনিটে নিজের ওয়েবসাইট আর সিরিয়াল ব্যবস্থা। রোগী বাড়ি থেকেই দেখবেন কত নম্বর চলছে।</p>
             <div className="row-gap">
               <Link to="/signup" className="btn btn-lg">ফ্রি শুরু করুন</Link>
-              <Link to="/d/dr-sample-medicine" className="btn btn-lg ghost">নমুনা সাইট দেখুন</Link>
+              <Link to="/d/dr-sample-medicine" className="btn btn-lg ghost">ডেমো সাইট দেখুন</Link>
             </div>
             <div className="hero-trust muted small">৩০ দিন ফ্রি · কোনো কার্ড লাগবে না · বাংলায়</div>
           </div>
           <div className="phone">
             <div className="phone-screen">
               <div className="ph-top">
-                <div className="avatar avatar-text" style={{ width: 52, height: 52, fontSize: 22 }}>ন</div>
+                <img className="avatar" src={import.meta.env.BASE_URL + 'demo/medicine.jpg'} alt="" style={{ width: 52, height: 52 }} />
                 <div>
-                  <b>ডাঃ নমুনা রহমান</b>
+                  <b>ডাঃ মাহমুদুল হাসান</b>
                   <div className="ph-small">এমবিবিএস, এফসিপিএস (মেডিসিন)</div>
                   <div className="ph-stars">★★★★★ <span>৪.৮</span></div>
                 </div>
@@ -101,11 +103,20 @@ export default function Home() {
 
       <section className="section">
         <div className="container">
-          <h2 className="center">নমুনা সাইটগুলো ঘুরে দেখুন</h2>
-          <div className="cards-3">
-            <Link className="card sample-link" to="/d/dr-sample-medicine"><b>মেডিসিন ডাক্তার</b><span className="muted small">দুই চেম্বার, রিভিউ, প্রশ্নোত্তর</span></Link>
-            <Link className="card sample-link" to="/d/dr-sample-child"><b>শিশু বিশেষজ্ঞ</b><span className="muted small">সবুজ ডিজাইন, এক চেম্বার</span></Link>
-            <Link className="card sample-link" to="/c/sample-clinic"><b>ছোট ক্লিনিক</b><span className="muted small">৪ ডাক্তার, পরীক্ষার দাম</span></Link>
+          <h2 className="center">বিভাগ অনুযায়ী ডেমো সাইট দেখুন</h2>
+          <p className="center muted">প্রতিটা বিভাগের ডাক্তারের জন্য আলাদা রঙ আর লেখা। নাম আর ছবি কাল্পনিক।</p>
+          <div className="demo-strip">
+            {listSites().filter((x) => x.demo).map((d) => {
+              const c = CATEGORIES.find((k) => k.key === d.category)
+              return (
+                <Link key={d.slug} to={'/d/' + d.slug} className="demo-tile">
+                  <img src={d.photo} alt={d.name} loading="lazy" />
+                  <b>{c ? c.label : d.specialty}</b>
+                  <span>{d.name}</span>
+                </Link>
+              )
+            })}
+            <Link to="/c/sample-clinic" className="demo-tile clinic"><div className="demo-clinic-icon">🏥</div><b>ছোট ক্লিনিক</b><span>৪ ডাক্তার, পরীক্ষার দাম</span></Link>
           </div>
           <p className="center muted small">সিরিয়াল নিয়ে দেখুন, তারপর <Link to="/dashboard/dr-sample-medicine">ড্যাশবোর্ডে</Link> সেটা দেখা যাবে।</p>
         </div>

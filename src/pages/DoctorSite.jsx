@@ -54,7 +54,7 @@ export default function DoctorSite() {
         <div className="container doc-hero-grid">
           <Avatar name={site.name} photo={site.photo} size={128} />
           <div className="doc-hero-text">
-            {site.sample && <span className="tag">নমুনা প্রোফাইল</span>}
+            {site.sample && <span className="tag">{site.demo ? 'ডেমো প্রোফাইল' : 'নমুনা প্রোফাইল'}</span>}
             <h1>{site.name}</h1>
             <div className="degrees">{site.degrees}</div>
             <div className="specialty-line">{site.specialty}{site.designation && site.designation !== site.specialty ? ` · ${site.designation}` : ''}</div>
@@ -142,9 +142,10 @@ export default function DoctorSite() {
             </section>
           )}
 
+          {site.demo && <p className="demo-note">এটা একটা ডেমো সাইট। ডাক্তারের নাম, ছবি (AI দিয়ে বানানো), প্রতিষ্ঠান, রিভিউ আর ফোন নম্বর সবই কাল্পনিক, শুধু দেখানোর জন্য।</p>}
           <p className="muted small">
             আগে সিরিয়াল নিয়েছেন? <Link to={'/s/' + site.slug}>আমার সিরিয়াল দেখুন</Link> ·{' '}
-            {site.sample ? 'নমুনা সাইটের ' : 'আপনার সাইট? '}<Link to={'/dashboard/' + site.slug}>ড্যাশবোর্ড</Link>
+            {site.sample ? 'ডেমো সাইটের ' : 'আপনার সাইট? '}<Link to={'/dashboard/' + site.slug}>ড্যাশবোর্ড</Link>
           </p>
         </main>
 

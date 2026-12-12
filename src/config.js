@@ -10,6 +10,12 @@ export const THEMES = {
   clean: { label: 'পরিষ্কার সাদা', primary: '#0f766e', soft: '#ccfbf1', hero: 'linear-gradient(135deg,#f0fdfa,#ffffff)' },
   navy: { label: 'গাঢ় নীল', primary: '#1e3a8a', soft: '#dbeafe', hero: 'linear-gradient(135deg,#1e3a8a,#1d4ed8)' },
   green: { label: 'নরম সবুজ', primary: '#15803d', soft: '#dcfce7', hero: 'linear-gradient(135deg,#ecfdf5,#f0fdf4)' },
+  rose: { label: 'গোলাপি', primary: '#be185d', soft: '#fce7f3', hero: 'linear-gradient(135deg,#fdf2f8,#ffffff)' },
+  red: { label: 'লাল', primary: '#b91c1c', soft: '#fee2e2', hero: 'linear-gradient(135deg,#fef2f2,#ffffff)' },
+  violet: { label: 'বেগুনি', primary: '#6d28d9', soft: '#ede9fe', hero: 'linear-gradient(135deg,#f5f3ff,#ffffff)' },
+  orange: { label: 'কমলা', primary: '#c2410c', soft: '#ffedd5', hero: 'linear-gradient(135deg,#fff7ed,#ffffff)' },
+  sky: { label: 'আকাশি', primary: '#0369a1', soft: '#e0f2fe', hero: 'linear-gradient(135deg,#f0f9ff,#ffffff)' },
+  amber: { label: 'সোনালি', primary: '#b45309', soft: '#fef3c7', hero: 'linear-gradient(135deg,#fffbeb,#ffffff)' },
 }
 
 export const PLANS = [

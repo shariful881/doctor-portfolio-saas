@@ -2,24 +2,25 @@
 // পরে এই ফাইলের ফাংশনগুলো ডাটাবেস (Supabase / Cloudflare D1) কল দিয়ে বদলানো হবে,
 // বাকি অ্যাপ একই থাকবে।
 import { uid, today, isoDate } from './utils.js'
+import { DEMO_DOCTORS } from './sampleDoctors.js'
 
 const SITES_KEY = 'cs_sites_v1'
 const BOOKINGS_KEY = 'cs_bookings_v1'
 
 const SAMPLE_SITES = [
   {
-    id: 's1', kind: 'doctor', slug: 'dr-sample-medicine', sample: true, theme: 'clean',
-    name: 'ডাঃ নমুনা রহমান', degrees: 'এমবিবিএস, এফসিপিএস (মেডিসিন)',
-    designation: 'সহকারী অধ্যাপক, মেডিসিন বিভাগ', specialty: 'মেডিসিন বিশেষজ্ঞ',
-    workplace: 'নমুনা মেডিকেল কলেজ হাসপাতাল, বগুড়া', bmdc: 'A-00000', verified: false,
+    id: 's1', kind: 'doctor', slug: 'dr-sample-medicine', sample: true, demo: true, category: 'medicine', theme: 'clean', photo: import.meta.env.BASE_URL + 'demo/medicine.jpg',
+    name: 'ডাঃ মাহমুদুল হাসান', degrees: 'এমবিবিএস, এফসিপিএস (মেডিসিন), এমডি (ইন্টারনাল মেডিসিন)',
+    designation: 'সহকারী অধ্যাপক, মেডিসিন বিভাগ', specialty: 'মেডিসিন, ডায়াবেটিস ও থাইরয়েড বিশেষজ্ঞ',
+    workplace: 'করতোয়া মেডিকেল কলেজ হাসপাতাল (ডেমো), বগুড়া', bmdc: 'ডেমো-১০০০', verified: false,
     experienceYears: 12, phone: '01700000000', whatsapp: '01700000000',
-    about: 'এটি একটি নমুনা প্রোফাইল। ডায়াবেটিস, উচ্চ রক্তচাপ, থাইরয়েড আর বয়স্কদের দীর্ঘমেয়াদি রোগের চিকিৎসা দেন। রোগীকে সময় নিয়ে বুঝিয়ে বলেন, আর ওষুধের পাশাপাশি খাবার ও জীবনযাপনের পরামর্শ দেন।',
+    about: 'ডায়াবেটিস, উচ্চ রক্তচাপ, থাইরয়েড আর বয়স্কদের দীর্ঘমেয়াদি রোগের চিকিৎসা দেন। রোগীকে সময় নিয়ে বুঝিয়ে বলেন, আর ওষুধের পাশাপাশি খাবার ও জীবনযাপনের পরামর্শ দেন।',
     forWhom: 'প্রাপ্তবয়স্ক ও বয়স্ক রোগী',
     languages: 'বাংলা, ইংরেজি',
     treats: ['ডায়াবেটিস', 'উচ্চ রক্তচাপ', 'থাইরয়েড', 'জ্বর ও সংক্রমণ', 'গ্যাস্ট্রিক ও লিভার', 'হৃদরোগের ঝুঁকি', 'বয়স্কদের যত্ন'],
     education: [
       { title: 'এফসিপিএস (মেডিসিন)', place: 'বাংলাদেশ কলেজ অব ফিজিশিয়ানস অ্যান্ড সার্জনস' },
-      { title: 'এমবিবিএস', place: 'নমুনা মেডিকেল কলেজ' },
+      { title: 'এমবিবিএস', place: 'রাজশাহী মেডিকেল কলেজ' },
     ],
     rating: 4.8, ratingCount: 124, patientsSeen: 9000,
     reviews: [
@@ -34,23 +35,24 @@ const SAMPLE_SITES = [
       { q: 'সিরিয়াল বাতিল করব কীভাবে?', a: 'চেম্বারের সিরিয়াল নম্বরে ফোন করে বুকিং কোড বলুন।' },
     ],
     chambers: [
-      { id: 'c1', name: 'নমুনা ডায়াগনস্টিক সেন্টার', address: 'সাতমাথা, বগুড়া', days: [6, 0, 1, 2, 3], start: '17:00', end: '21:00', fee: 600, oldFee: 400, serialPhone: '01700000001', dailyLimit: 30, avgMinutes: 8, room: 'দোতলা, ২০৩ নম্বর কক্ষ' },
-      { id: 'c2', name: 'নমুনা ক্লিনিক', address: 'শেরপুর রোড, বগুড়া', days: [4], start: '15:00', end: '19:00', fee: 600, oldFee: 400, serialPhone: '01700000002', dailyLimit: 20, avgMinutes: 10 },
+      { id: 'c1', name: 'সিটি ডায়াগনস্টিক সেন্টার (ডেমো)', address: 'সাতমাথা, বগুড়া', days: [6, 0, 1, 2, 3], start: '17:00', end: '21:00', fee: 600, oldFee: 400, serialPhone: '01700000001', dailyLimit: 30, avgMinutes: 8, room: 'দোতলা, ২০৩ নম্বর কক্ষ' },
+      { id: 'c2', name: 'শেরপুর রোড ক্লিনিক (ডেমো)', address: 'শেরপুর রোড, বগুড়া', days: [4], start: '15:00', end: '19:00', fee: 600, oldFee: 400, serialPhone: '01700000002', dailyLimit: 20, avgMinutes: 10 },
     ],
   },
   {
-    id: 's2', kind: 'doctor', slug: 'dr-sample-child', sample: true, theme: 'green',
-    name: 'ডাঃ নমুনা আক্তার', degrees: 'এমবিবিএস, ডিসিএইচ',
-    designation: 'কনসালটেন্ট, শিশু বিভাগ', specialty: 'শিশু রোগ বিশেষজ্ঞ',
-    workplace: 'নমুনা শিশু হাসপাতাল, বগুড়া', bmdc: 'A-00001', verified: false,
+    id: 's2', kind: 'doctor', slug: 'dr-sample-child', sample: true, demo: true, category: 'child', theme: 'green', photo: import.meta.env.BASE_URL + 'demo/child.jpg',
+    name: 'ডাঃ নুসরাত জাহান', degrees: 'এমবিবিএস, ডিসিএইচ, এমডি (শিশু)',
+    designation: 'কনসালটেন্ট, শিশু বিভাগ', specialty: 'নবজাতক ও শিশু রোগ বিশেষজ্ঞ',
+    workplace: 'করতোয়া মেডিকেল কলেজ হাসপাতাল (ডেমো), বগুড়া', bmdc: 'ডেমো-১০০১', verified: false,
     experienceYears: 8, phone: '01700000003', whatsapp: '',
-    about: 'এটি একটি নমুনা প্রোফাইল। নবজাতক ও শিশুদের জ্বর, ঠান্ডা-কাশি, পুষ্টি ও টিকা নিয়ে পরামর্শ দেন। বাবা-মাকে শিশুর যত্নের সহজ নিয়ম বুঝিয়ে দেন।',
+    about: 'নবজাতক ও শিশুদের জ্বর, ঠান্ডা-কাশি, পুষ্টি ও টিকা নিয়ে পরামর্শ দেন। বাবা-মাকে শিশুর যত্নের সহজ নিয়ম বুঝিয়ে দেন।',
     forWhom: 'নবজাতক থেকে ১৫ বছর বয়সী শিশু',
     languages: 'বাংলা',
     treats: ['নবজাতকের যত্ন', 'জ্বর ও ঠান্ডা-কাশি', 'নিউমোনিয়া', 'ডায়রিয়া', 'পুষ্টি ও বৃদ্ধি', 'টিকা পরামর্শ'],
     education: [
-      { title: 'ডিসিএইচ (শিশু স্বাস্থ্য)', place: 'নমুনা বিশ্ববিদ্যালয়' },
-      { title: 'এমবিবিএস', place: 'নমুনা মেডিকেল কলেজ' },
+      { title: 'এমডি (শিশু)', place: 'বিএসএমএমইউ, ঢাকা' },
+      { title: 'ডিসিএইচ (শিশু স্বাস্থ্য)', place: 'ঢাকা বিশ্ববিদ্যালয়' },
+      { title: 'এমবিবিএস', place: 'রংপুর মেডিকেল কলেজ' },
     ],
     rating: 4.9, ratingCount: 86, patientsSeen: 6000,
     reviews: [
@@ -62,7 +64,7 @@ const SAMPLE_SITES = [
       { q: 'অনলাইনে সিরিয়াল নিলে কি টাকা লাগে?', a: 'না। ফি চেম্বারে দেবেন।' },
     ],
     chambers: [
-      { id: 'c3', name: 'নমুনা চাইল্ড কেয়ার চেম্বার', address: 'জলেশ্বরীতলা, বগুড়া', days: [6, 0, 1, 2, 3, 4], start: '16:00', end: '20:00', fee: 500, oldFee: 300, serialPhone: '01700000004', dailyLimit: 25, avgMinutes: 9 },
+      { id: 'c3', name: 'শিশু কেয়ার চেম্বার (ডেমো)', address: 'জলেশ্বরীতলা, বগুড়া', days: [6, 0, 1, 2, 3, 4], start: '16:00', end: '20:00', fee: 500, oldFee: 300, serialPhone: '01700000004', dailyLimit: 25, avgMinutes: 9 },
     ],
   },
   {
@@ -119,7 +121,7 @@ function userSites() {
 }
 
 export function listSites() {
-  return [...userSites(), ...SAMPLE_SITES]
+  return [...userSites(), ...SAMPLE_SITES.slice(0, 2), ...DEMO_DOCTORS, ...SAMPLE_SITES.slice(2)]
 }
 
 export function getSite(slug) {
