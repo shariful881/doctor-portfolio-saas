@@ -415,3 +415,4 @@ h2 { font-size: 1.45rem; }
   .nav .nav-explore { display: none; }
   .brand { font-size: 1.05rem; }
 }
+section[id], [id="tests"], [id="doctors"], [id="contact"] { scroll-margin-top: 80px; }

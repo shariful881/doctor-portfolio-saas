@@ -7,7 +7,7 @@ import BookingForm from '../components/BookingForm.jsx'
 import Modal from '../components/Modal.jsx'
 import { DemoBanner, PoweredBy } from '../components/Layout.jsx'
 import { themeStyle, darkHero } from '../components/ThemeVars.jsx'
-import { Stars, Reviews, Faqs, StickyBar, tel, wa, mapUrl } from '../components/Bits.jsx'
+import { Stars, Reviews, Faqs, StickyBar, tel, wa, mapUrl, Jump } from '../components/Bits.jsx'
 import NotFound from './NotFound.jsx'
 
 export function ChamberStatus({ site, slot }) {
@@ -39,11 +39,11 @@ export default function DoctorSite() {
       <DemoBanner />
       <header className="tenant-bar">
         <div className="container tenant-bar-row">
-          <a href="#top" className="tenant-name">{site.name}</a>
+          <Jump to="top" className="tenant-name">{site.name}</Jump>
           <nav className="nav hide-sm">
-            <a href="#chambers">চেম্বার</a>
-            <a href="#about">পরিচিতি</a>
-            {site.reviews?.length ? <a href="#reviews">রোগীর মত</a> : null}
+            <Jump to="chambers">চেম্বার</Jump>
+            <Jump to="about">পরিচিতি</Jump>
+            {site.reviews?.length ? <Jump to="reviews">রোগীর মত</Jump> : null}
             <Link to={'/s/' + site.slug}>আমার সিরিয়াল</Link>
           </nav>
           <button className="btn small-btn" onClick={() => open()}>সিরিয়াল নিন</button>

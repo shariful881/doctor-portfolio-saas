@@ -7,7 +7,7 @@ import BookingForm from '../components/BookingForm.jsx'
 import Modal from '../components/Modal.jsx'
 import { DemoBanner, PoweredBy } from '../components/Layout.jsx'
 import { themeStyle, darkHero } from '../components/ThemeVars.jsx'
-import { Stars, Reviews, Faqs, StickyBar, tel, mapUrl } from '../components/Bits.jsx'
+import { Stars, Reviews, Faqs, StickyBar, tel, mapUrl, Jump } from '../components/Bits.jsx'
 import { ChamberStatus } from './DoctorSite.jsx'
 import NotFound from './NotFound.jsx'
 
@@ -31,11 +31,11 @@ export default function ClinicSite() {
       <DemoBanner />
       <header className="tenant-bar">
         <div className="container tenant-bar-row">
-          <a href="#top" className="tenant-name">{site.name}</a>
+          <Jump to="top" className="tenant-name">{site.name}</Jump>
           <nav className="nav hide-sm">
-            <a href="#doctors">ডাক্তার</a>
-            <a href="#tests">পরীক্ষার দাম</a>
-            <a href="#contact">যোগাযোগ</a>
+            <Jump to="doctors">ডাক্তার</Jump>
+            <Jump to="tests">পরীক্ষার দাম</Jump>
+            <Jump to="contact">যোগাযোগ</Jump>
             <Link to={'/s/' + site.slug}>আমার সিরিয়াল</Link>
           </nav>
           <button className="btn small-btn" onClick={() => open()}>সিরিয়াল নিন</button>
@@ -51,7 +51,7 @@ export default function ClinicSite() {
           {site.rating ? <div className="hero-rating"><Stars value={site.rating} count={site.ratingCount} /></div> : null}
           <div className="quick-actions">
             <button className="qa" onClick={() => open()}><span>🩺</span>ডাক্তারের সিরিয়াল</button>
-            <a className="qa" href="#tests"><span>🧪</span>পরীক্ষার দাম</a>
+            <Jump to="tests" className="qa"><span>🧪</span>পরীক্ষার দাম</Jump>
             <Link className="qa" to={'/s/' + site.slug}><span>🔢</span>আমার সিরিয়াল</Link>
             {site.emergencyPhone ? <a className="qa urgent" href={tel(site.emergencyPhone)}><span>🚑</span>জরুরি কল</a>
               : <a className="qa" href={tel(site.phone)}><span>📞</span>কল করুন</a>}

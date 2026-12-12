@@ -53,3 +53,14 @@ export function StickyBar({ onBook, phone, bookLabel = 'সিরিয়াল
     </div>
   )
 }
+
+// HashRouter-এ #anchor লিংক রুট বদলে দেয়, তাই স্ক্রল করে যাওয়ার জন্য এটা
+export function Jump({ to, className, children }) {
+  return (
+    <a href={'#' + to} className={className} onClick={(e) => {
+      e.preventDefault()
+      const el = to === 'top' ? document.body : document.getElementById(to)
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }}>{children}</a>
+  )
+}
