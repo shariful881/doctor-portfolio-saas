@@ -19,7 +19,7 @@ export function PlatformHeader() {
           {PLATFORM_NAME}
         </Link>
         <nav className="nav">
-          <NavLink to="/explore">ডাক্তার ও ক্লিনিক</NavLink>
+          <NavLink to="/explore" className="nav-explore">ডাক্তার ও ক্লিনিক</NavLink>
           <NavLink to="/signup" className="nav-cta">ফ্রি শুরু করুন</NavLink>
         </nav>
       </div>

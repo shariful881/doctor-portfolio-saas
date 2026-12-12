@@ -3,6 +3,17 @@ import Layout from '../components/Layout.jsx'
 import { PLATFORM_NAME, PLANS } from '../config.js'
 import { Faqs } from '../components/Bits.jsx'
 
+const BN = '০১২৩৪৫৬৭৮৯'
+const DAYS = ['রবি', 'সোম', 'মঙ্গল', 'বুধ', 'বৃহঃ', 'শুক্র', 'শনি']
+function mockDays() {
+  const out = []
+  for (let i = 0; i < 4; i++) {
+    const d = new Date(); d.setDate(d.getDate() + i)
+    out.push({ label: i === 0 ? 'আজ' : i === 1 ? 'কাল' : DAYS[d.getDay()], num: String(d.getDate()).replace(/\d/g, c => BN[c]) })
+  }
+  return out
+}
+
 const FEATURES = [
   { icon: '👨‍⚕️', title: 'নিজের প্রোফাইল সাইট', text: 'ডিগ্রি, পদবি, কর্মস্থল, BMDC নম্বর আর কোন রোগ দেখেন, রোগী যেভাবে খোঁজেন সেভাবে সাজানো।' },
   { icon: '📅', title: 'অনলাইন সিরিয়াল', text: 'রোগী দিন বেছে নাম আর মোবাইল দিলেই সিরিয়াল নম্বর আর আনুমানিক সময় পান। দিনের সীমা পূর্ণ হলে বন্ধ।' },
@@ -54,7 +65,7 @@ export default function Home() {
               <div className="ph-chip"><i className="dot" />আজ বসছেন · ১২টা সিরিয়াল খালি</div>
               <div className="ph-label">কোন দিন আসবেন?</div>
               <div className="ph-dates">
-                <span className="on">আজ<b>১২</b></span><span>রবি<b>১৪</b></span><span>সোম<b>১৫</b></span><span>মঙ্গল<b>১৬</b></span>
+                {mockDays().map((d, i) => <span key={i} className={i === 0 ? 'on' : ''}>{d.label}<b>{d.num}</b></span>)}
               </div>
               <div className="ph-preview">আনুমানিক সিরিয়াল <b>১৮</b>, সময় <b>সন্ধ্যা ৭:১৬</b></div>
               <div className="ph-btn">সিরিয়াল নিশ্চিত করুন</div>

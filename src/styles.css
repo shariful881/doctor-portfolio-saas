@@ -407,3 +407,11 @@ h2 { font-size: 1.45rem; }
   .modal { width: 100%; border-radius: 20px 20px 0 0; max-height: 94vh; }
   .status-nums b { font-size: 1.25rem; }
 }
+
+/* v0.2.1 মোবাইল হেডার */
+.brand, .nav a { white-space: nowrap; }
+.nav { flex-wrap: nowrap; }
+@media (max-width: 480px) {
+  .nav .nav-explore { display: none; }
+  .brand { font-size: 1.05rem; }
+}
