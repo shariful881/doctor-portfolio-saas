@@ -79,6 +79,20 @@ export default function Dashboard() {
         </div>
 
         <h2 className="dash-date">{fmtDate(date)}</h2>
+        {(() => {
+          const cur = rows.find((r) => r.status === 'arrived') || rows.find((r) => r.status === 'booked')
+          if (!cur) return null
+          return (
+            <div className="now-card card">
+              <div>
+                <div className="muted small">এখন ডাকুন</div>
+                <div className="now-num">{bn(cur.serial)} নম্বর · {cur.name}</div>
+                <div className="muted small">রোগীরা "আমার সিরিয়াল" পাতায় এই নম্বর চলতে দেখবেন।</div>
+              </div>
+              <button className="btn btn-lg" onClick={() => act(cur.id, 'seen')}>দেখা শেষ, পরের জন</button>
+            </div>
+          )
+        })()}
         <div className="stats">
           <div className="stat"><span>{bn(rows.filter((r) => r.status !== 'cancelled').length)}</span>মোট সিরিয়াল</div>
           <div className="stat"><span>{bn(count('arrived'))}</span>অপেক্ষায়</div>

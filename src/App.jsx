@@ -7,6 +7,7 @@ import ClinicSite from './pages/ClinicSite.jsx'
 import Signup from './pages/Signup.jsx'
 import Dashboard from './pages/Dashboard.jsx'
 import NotFound from './pages/NotFound.jsx'
+import SerialStatus from './pages/SerialStatus.jsx'
 
 function ScrollTop() {
   const { pathname } = useLocation()
@@ -23,6 +24,7 @@ export default function App() {
         <Route path="/explore" element={<Explore />} />
         <Route path="/d/:slug" element={<DoctorSite />} />
         <Route path="/c/:slug" element={<ClinicSite />} />
+        <Route path="/s/:slug" element={<SerialStatus />} />
         <Route path="/signup" element={<Signup />} />
         <Route path="/dashboard/:slug" element={<Dashboard />} />
         <Route path="*" element={<NotFound />} />

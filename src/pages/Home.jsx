@@ -1,21 +1,29 @@
 import { Link } from 'react-router-dom'
 import Layout from '../components/Layout.jsx'
-import { PLATFORM_NAME, PLATFORM_TAGLINE, PLANS } from '../config.js'
+import { PLATFORM_NAME, PLANS } from '../config.js'
+import { Faqs } from '../components/Bits.jsx'
 
 const FEATURES = [
-  { icon: '👨‍⚕️', title: 'নিজের প্রোফাইল সাইট', text: 'ছবি, ডিগ্রি, পদবি, কর্মস্থল আর কোন রোগের চিকিৎসা করেন, সব এক পাতায়।' },
-  { icon: '🏥', title: 'চেম্বার ও সময়সূচি', text: 'একাধিক চেম্বার, কোন দিন কখন বসেন, ফি আর সিরিয়ালের ফোন নম্বর।' },
-  { icon: '📅', title: 'অনলাইন সিরিয়াল', text: 'রোগী নিজেই তারিখ বেছে সিরিয়াল নেবেন, দিনের সীমা পূর্ণ হলে বন্ধ।' },
-  { icon: '📋', title: 'সহজ ড্যাশবোর্ড', text: 'আজকের তালিকা, কে এসেছেন, কে আসেননি, আর ফোনে আসা সিরিয়াল যোগ।' },
-  { icon: '🌐', title: 'ফ্রি সাবডোমেইন', text: 'শুরুতে ফ্রি ঠিকানা, পরে চাইলে নিজের ডোমেইন।' },
-  { icon: '📱', title: 'মোবাইলে সুন্দর', text: 'বেশিরভাগ রোগী ফোন থেকে আসেন, তাই সাইট মোবাইলের জন্য বানানো।' },
+  { icon: '👨‍⚕️', title: 'নিজের প্রোফাইল সাইট', text: 'ডিগ্রি, পদবি, কর্মস্থল, BMDC নম্বর আর কোন রোগ দেখেন, রোগী যেভাবে খোঁজেন সেভাবে সাজানো।' },
+  { icon: '📅', title: 'অনলাইন সিরিয়াল', text: 'রোগী দিন বেছে নাম আর মোবাইল দিলেই সিরিয়াল নম্বর আর আনুমানিক সময় পান। দিনের সীমা পূর্ণ হলে বন্ধ।' },
+  { icon: '🔢', title: 'এখন কত নম্বর চলছে', text: 'রোগী বাড়ি থেকেই দেখেন কত নম্বর চলছে, তাই চেম্বারে ভিড় কমে।' },
+  { icon: '📋', title: 'রিসেপশন ড্যাশবোর্ড', text: 'আজকের তালিকা, কে এসেছেন, কে আসেননি, ফোনে আসা সিরিয়াল যোগ, এক চাপে পরের রোগী।' },
+  { icon: '🏥', title: 'একাধিক চেম্বার', text: 'প্রতিটা চেম্বারের আলাদা দিন, সময়, ফি, সিরিয়ালের ফোন আর ম্যাপ।' },
+  { icon: '📱', title: 'মোবাইলে আগে', text: 'বেশিরভাগ রোগী ফোন থেকে আসেন। সিরিয়াল আর কলের বাটন সবসময় নিচে থাকে।' },
 ]
 
 const STEPS = [
-  'মোবাইল নম্বর দিয়ে নিবন্ধন',
-  'নাম, ডিগ্রি, পদবি আর কর্মস্থল লিখুন',
-  'চেম্বার, দিন আর সময় যোগ করুন',
-  'ডিজাইন বেছে সাইট চালু করুন',
+  ['মোবাইল নম্বর দিয়ে নিবন্ধন', 'কোনো কার্ড লাগবে না'],
+  ['নাম, ডিগ্রি, পদবি, কর্মস্থল', 'যা ভিজিটিং কার্ডে থাকে'],
+  ['চেম্বার, দিন আর সময়', 'দিনে কতজন দেখবেন সেটাও'],
+  ['ডিজাইন বেছে সাইট চালু', 'ফ্রি ঠিকানা সাথে সাথে'],
+]
+
+const FAQ = [
+  { q: 'ওয়েবসাইট বানাতে কি কম্পিউটার জানতে হবে?', a: 'না। ফর্ম পূরণ করার মতো সহজ। মোবাইল থেকেই করা যায়।' },
+  { q: 'নিজের ডোমেইন (যেমন drname.com) লাগানো যাবে?', a: 'হ্যাঁ। শুরুতে ফ্রি ঠিকানা পাবেন, পরে অ্যাপের ভেতর থেকেই ডোমেইন কিনে লাগাতে পারবেন।' },
+  { q: 'রোগীর তথ্য কি নিরাপদ?', a: 'প্রতিটা ডাক্তার ও ক্লিনিকের ডাটা আলাদা রাখা হবে, আর শুধু আপনি ও আপনার সহকারী দেখতে পাবেন।' },
+  { q: 'আমার সহকারী কি সিরিয়াল দেখতে পারবেন?', a: 'হ্যাঁ। সহকারীর আলাদা লগইন থাকবে, তিনি ফোনের সিরিয়াল যোগ আর রোগী আসা-যাওয়া চিহ্নিত করবেন।' },
 ]
 
 export default function Home() {
@@ -24,25 +32,33 @@ export default function Home() {
       <section className="hero">
         <div className="container hero-grid">
           <div>
-            <span className="pill">বগুড়া থেকে শুরু</span>
-            <h1>{PLATFORM_TAGLINE}</h1>
-            <p className="lead">১০ মিনিটে নিজের ওয়েবসাইট বানান। রোগী অনলাইনে সিরিয়াল নেবেন, আপনি ড্যাশবোর্ডে দেখবেন কে এসেছেন।</p>
+            <span className="pill">ডাক্তার ও ছোট ক্লিনিকের জন্য</span>
+            <h1>রোগী অনলাইনে সিরিয়াল নেবেন, আপনি দেখবেন কে এসেছেন</h1>
+            <p className="lead">১০ মিনিটে নিজের ওয়েবসাইট আর সিরিয়াল ব্যবস্থা। রোগী বাড়ি থেকেই দেখবেন কত নম্বর চলছে।</p>
             <div className="row-gap">
               <Link to="/signup" className="btn btn-lg">ফ্রি শুরু করুন</Link>
               <Link to="/d/dr-sample-medicine" className="btn btn-lg ghost">নমুনা সাইট দেখুন</Link>
             </div>
+            <div className="hero-trust muted small">৩০ দিন ফ্রি · কোনো কার্ড লাগবে না · বাংলায়</div>
           </div>
-          <div className="hero-card">
-            <div className="mock-head">
-              <div className="avatar avatar-text" style={{ width: 56, height: 56, fontSize: 24 }}>ন</div>
-              <div>
-                <b>ডাঃ নমুনা রহমান</b>
-                <div className="muted small">মেডিসিন বিশেষজ্ঞ</div>
+          <div className="phone">
+            <div className="phone-screen">
+              <div className="ph-top">
+                <div className="avatar avatar-text" style={{ width: 52, height: 52, fontSize: 22 }}>ন</div>
+                <div>
+                  <b>ডাঃ নমুনা রহমান</b>
+                  <div className="ph-small">এমবিবিএস, এফসিপিএস (মেডিসিন)</div>
+                  <div className="ph-stars">★★★★★ <span>৪.৮</span></div>
+                </div>
               </div>
+              <div className="ph-chip"><i className="dot" />আজ বসছেন · ১২টা সিরিয়াল খালি</div>
+              <div className="ph-label">কোন দিন আসবেন?</div>
+              <div className="ph-dates">
+                <span className="on">আজ<b>১২</b></span><span>রবি<b>১৪</b></span><span>সোম<b>১৫</b></span><span>মঙ্গল<b>১৬</b></span>
+              </div>
+              <div className="ph-preview">আনুমানিক সিরিয়াল <b>১৮</b>, সময় <b>সন্ধ্যা ৭:১৬</b></div>
+              <div className="ph-btn">সিরিয়াল নিশ্চিত করুন</div>
             </div>
-            <div className="mock-row"><span>নমুনা ডায়াগনস্টিক সেন্টার</span><span className="muted small">শনি–বুধ, বিকাল ৫টা</span></div>
-            <div className="mock-row"><span>নমুনা ক্লিনিক</span><span className="muted small">বৃহঃ, বিকাল ৩টা</span></div>
-            <Link to="/d/dr-sample-medicine" className="btn block">সিরিয়াল নিন</Link>
           </div>
         </div>
       </section>
@@ -66,7 +82,7 @@ export default function Home() {
         <div className="container">
           <h2 className="center">চার ধাপে সাইট চালু</h2>
           <ol className="steps">
-            {STEPS.map((s, i) => (<li key={s}><span className="step-num">{['১', '২', '৩', '৪'][i]}</span>{s}</li>))}
+            {STEPS.map(([t, n], i) => (<li key={t}><span className="step-num">{['১', '২', '৩', '৪'][i]}</span><div><b>{t}</b><div className="muted small">{n}</div></div></li>))}
           </ol>
           <div className="center"><Link to="/signup" className="btn btn-lg">এখনই শুরু করুন</Link></div>
         </div>
@@ -74,30 +90,46 @@ export default function Home() {
 
       <section className="section">
         <div className="container">
+          <h2 className="center">নমুনা সাইটগুলো ঘুরে দেখুন</h2>
+          <div className="cards-3">
+            <Link className="card sample-link" to="/d/dr-sample-medicine"><b>মেডিসিন ডাক্তার</b><span className="muted small">দুই চেম্বার, রিভিউ, প্রশ্নোত্তর</span></Link>
+            <Link className="card sample-link" to="/d/dr-sample-child"><b>শিশু বিশেষজ্ঞ</b><span className="muted small">সবুজ ডিজাইন, এক চেম্বার</span></Link>
+            <Link className="card sample-link" to="/c/sample-clinic"><b>ছোট ক্লিনিক</b><span className="muted small">৪ ডাক্তার, পরীক্ষার দাম</span></Link>
+          </div>
+          <p className="center muted small">সিরিয়াল নিয়ে দেখুন, তারপর <Link to="/dashboard/dr-sample-medicine">ড্যাশবোর্ডে</Link> সেটা দেখা যাবে।</p>
+        </div>
+      </section>
+
+      <section className="section alt">
+        <div className="container">
           <h2 className="center">দাম</h2>
-          <p className="center muted">প্রস্তাবিত দাম, চূড়ান্ত নয়। ডোমেইন আলাদা।</p>
+          <p className="center muted">প্রস্তাবিত দাম, চূড়ান্ত নয়। নিজের ডোমেইনের খরচ আলাদা।</p>
           <div className="cards-4">
-            {PLANS.map((p) => (
-              <div className="card plan" key={p.key}>
+            {PLANS.map((p, i) => (
+              <div className={'card plan' + (i === 1 ? ' featured' : '')} key={p.key}>
+                {i === 1 && <span className="plan-badge">সবচেয়ে জনপ্রিয়</span>}
                 <h3>{p.name}</h3>
                 <div className="plan-price">{p.price}</div>
                 <div className="muted small">{p.note}</div>
-                <ul>{p.items.map((i) => <li key={i}>{i}</li>)}</ul>
+                <ul>{p.items.map((it) => <li key={it}>{it}</li>)}</ul>
+                <Link to="/signup" className={'btn block' + (i === 1 ? '' : ' ghost')}>শুরু করুন</Link>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="section alt">
-        <div className="container center">
-          <h2>নমুনা সাইটগুলো দেখুন</h2>
-          <div className="row-gap center-row">
-            <Link className="btn ghost" to="/d/dr-sample-medicine">মেডিসিন ডাক্তার</Link>
-            <Link className="btn ghost" to="/d/dr-sample-child">শিশু বিশেষজ্ঞ</Link>
-            <Link className="btn ghost" to="/c/sample-clinic">ছোট ক্লিনিক</Link>
+      <section className="section">
+        <div className="container narrow">
+          <h2 className="center">প্রশ্নোত্তর</h2>
+          <Faqs items={FAQ} />
+          <div className="cta-band card">
+            <div>
+              <b>আজই আপনার চেম্বারের সাইট চালু করুন</b>
+              <div className="muted small">{PLATFORM_NAME} এখন ডেমো পর্যায়ে, নিবন্ধনের ডাটা শুধু আপনার ব্রাউজারে থাকে।</div>
+            </div>
+            <Link to="/signup" className="btn btn-lg">ফ্রি শুরু করুন</Link>
           </div>
-          <p className="muted small">{PLATFORM_NAME} এখন ডেমো পর্যায়ে।</p>
         </div>
       </section>
     </Layout>

@@ -1,33 +1,50 @@
 import { useMemo, useState } from 'react'
-import { slotsOf, countActive, createBooking } from '../store.js'
-import { bn, fmtDate, fmtRange, nextDates, validBdPhone } from '../utils.js'
+import { Link } from 'react-router-dom'
+import { slotsOf, countActive, createBooking, estTime } from '../store.js'
+import { bn, fmtDate, fmtRange, fmtTime, nextDates, validBdPhone, today, DAYS_SHORT } from '../utils.js'
 
-export default function BookingForm({ site, slotId: initialSlot, onClose, source = "web" }) {
+const EMPTY = { name: '', phone: '', age: '', gender: '', patientType: 'new' }
+
+function dayParts(iso) {
+  const d = new Date(iso + 'T00:00:00')
+  const t = today()
+  const tm = new Date(); tm.setDate(tm.getDate() + 1)
+  const label = iso === t ? 'আজ' : iso === `${tm.getFullYear()}-${String(tm.getMonth() + 1).padStart(2, '0')}-${String(tm.getDate()).padStart(2, '0')}` ? 'আগামীকাল' : DAYS_SHORT[d.getDay()]
+  return { label, num: bn(d.getDate()) }
+}
+
+export default function BookingForm({ site, slotId: initialSlot, onClose, source = 'web' }) {
   const slots = slotsOf(site)
   const [slotId, setSlotId] = useState(initialSlot || (slots.length === 1 ? slots[0].id : ''))
   const slot = slots.find((s) => s.id === slotId)
   const [date, setDate] = useState('')
-  const [form, setForm] = useState({ name: '', phone: '', age: '', gender: '', patientType: 'new' })
+  const [form, setForm] = useState(EMPTY)
   const [error, setError] = useState('')
   const [done, setDone] = useState(null)
   const [tick, setTick] = useState(0)
+  const isStaff = source !== 'web'
 
   const dates = useMemo(() => {
     if (!slot) return []
-    return nextDates(slot.days, 14).map((d) => {
-      const used = countActive(site.slug, slot.id, d)
-      return { date: d, left: slot.dailyLimit ? slot.dailyLimit - used : null }
-    })
-    // tick: বুকিংয়ের পর আবার গোনা
-  }, [slot, site.slug, tick])
+    const now = new Date()
+    const mins = now.getHours() * 60 + now.getMinutes()
+    const [eh, em] = slot.end.split(':').map(Number)
+    return nextDates(slot.days, 14)
+      .filter((d) => isStaff || d !== today() || mins < eh * 60 + em)
+      .map((d) => {
+        const used = countActive(site.slug, slot.id, d)
+        return { date: d, used, left: slot.dailyLimit ? slot.dailyLimit - used : null }
+      })
+  }, [slot, site.slug, tick, isStaff])
 
+  const chosen = dates.find((d) => d.date === date)
+  const step = !slot ? 1 : !date ? (slots.length > 1 ? 2 : 1) : slots.length > 1 ? 3 : 2
+  const totalSteps = slots.length > 1 ? 3 : 2
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.value })
 
   function submit(e) {
     e.preventDefault()
     setError('')
-    if (!slot) return setError('আগে চেম্বার বা ডাক্তার বাছাই করুন')
-    if (!date) return setError('একটা তারিখ বাছাই করুন')
     if (form.name.trim().length < 2) return setError('রোগীর নাম লিখুন')
     if (!validBdPhone(form.phone)) return setError('সঠিক মোবাইল নম্বর দিন (০১ দিয়ে শুরু, ১১ সংখ্যা)')
     try {
@@ -40,24 +57,40 @@ export default function BookingForm({ site, slotId: initialSlot, onClose, source
   }
 
   if (done) {
+    const at = estTime(slot, done.serial)
     return (
       <div className="booking-done">
         <div className="done-icon">✓</div>
         <h3>সিরিয়াল নিশ্চিত হয়েছে</h3>
-        <div className="serial-big">সিরিয়াল নম্বর <b>{bn(done.serial)}</b></div>
-        <dl className="kv">
-          <dt>রোগী</dt><dd>{done.name}</dd>
-          <dt>তারিখ</dt><dd>{fmtDate(done.date)}</dd>
-          <dt>সময়</dt><dd>{fmtRange(slot.start, slot.end)}</dd>
-          <dt>{site.kind === 'doctor' ? 'চেম্বার' : 'ডাক্তার'}</dt>
-          <dd>{slot.name}{slot.address ? `, ${slot.address}` : ''}</dd>
-          {slot.fee ? (<><dt>ফি</dt><dd>৳{bn(slot.fee)}</dd></>) : null}
-          <dt>বুকিং কোড</dt><dd><code>{done.code}</code></dd>
-        </dl>
-        <p className="muted small">চেম্বারে এসে সিরিয়াল নম্বর বা বুকিং কোড বলুন। পরের সংস্করণে SMS-এও যাবে।</p>
+        <div className="ticket">
+          <div className="ticket-top">
+            <div>
+              <div className="muted small">সিরিয়াল নম্বর</div>
+              <div className="ticket-serial">{bn(done.serial)}</div>
+            </div>
+            <div className="right">
+              <div className="muted small">আনুমানিক সময়</div>
+              <div className="ticket-time">{fmtTime(at)}</div>
+            </div>
+          </div>
+          <dl className="kv">
+            <dt>রোগী</dt><dd>{done.name}</dd>
+            <dt>তারিখ</dt><dd>{fmtDate(done.date)}</dd>
+            <dt>{site.kind === 'doctor' ? 'চেম্বার' : 'ডাক্তার'}</dt>
+            <dd>{slot.name}{slot.address ? `, ${slot.address}` : ''}{slot.room ? ` (${slot.room})` : ''}</dd>
+            {slot.fee ? (<><dt>ফি</dt><dd>৳{bn(slot.fee)}, চেম্বারে দেবেন</dd></>) : null}
+            <dt>বুকিং কোড</dt><dd><code className="code">{done.code}</code></dd>
+          </dl>
+        </div>
+        <ul className="tips">
+          <li>আনুমানিক সময়ের ১৫ মিনিট আগে আসুন। আগের রোগী কম-বেশি হলে সময় বদলাতে পারে।</li>
+          <li>এই পাতার স্ক্রিনশট রাখুন, অথবা কোডটা লিখে রাখুন।</li>
+          <li>পুরনো প্রেসক্রিপশন আর রিপোর্ট সাথে আনুন।</li>
+        </ul>
         <div className="row-gap">
-          <button className="btn ghost" onClick={() => { setDone(null); setDate(''); setForm({ name: '', phone: '', age: '', gender: '', patientType: 'new' }) }}>আরেকটা সিরিয়াল</button>
-          {onClose && <button className="btn" onClick={onClose}>বন্ধ করুন</button>}
+          {!isStaff && <Link className="btn" to={`/s/${site.slug}?code=${done.code}`} onClick={onClose}>সিরিয়ালের অবস্থা দেখুন</Link>}
+          <button className="btn ghost" onClick={() => { setDone(null); setDate(''); setForm(EMPTY) }}>আরেকটা সিরিয়াল</button>
+          {onClose && isStaff && <button className="btn" onClick={onClose}>বন্ধ করুন</button>}
         </div>
       </div>
     )
@@ -65,14 +98,22 @@ export default function BookingForm({ site, slotId: initialSlot, onClose, source
 
   return (
     <form className="booking-form" onSubmit={submit}>
+      <div className="stepper" aria-hidden>
+        {Array.from({ length: totalSteps }).map((_, i) => (
+          <span key={i} className={'step-dot' + (i + 1 <= step ? ' on' : '')}>{bn(i + 1)}</span>
+        ))}
+        <span className="muted small">ধাপ {bn(step)}/{bn(totalSteps)}</span>
+      </div>
+
       {slots.length > 1 && (
         <div className="field">
-          <label>{site.kind === 'doctor' ? '১. চেম্বার বাছাই করুন' : '১. ডাক্তার বাছাই করুন'}</label>
+          <label>{site.kind === 'doctor' ? 'কোন চেম্বারে দেখাবেন?' : 'কোন ডাক্তার দেখাবেন?'}</label>
           <div className="choice-list">
             {slots.map((s) => (
-              <button type="button" key={s.id} className={'choice' + (s.id === slotId ? ' on' : '')} onClick={() => { setSlotId(s.id); setDate('') }}>
+              <button type="button" key={s.id} className={'choice' + (s.id === slotId ? ' on' : '')}
+                onClick={() => { setSlotId(s.id); setDate(''); setError('') }}>
                 <b>{s.name}</b>
-                <span className="muted small">{s.specialty || s.address} · {fmtRange(s.start, s.end)}</span>
+                <span className="muted small">{s.specialty || s.address} · {fmtRange(s.start, s.end)}{s.fee ? ` · ৳${bn(s.fee)}` : ''}</span>
               </button>
             ))}
           </div>
@@ -81,18 +122,29 @@ export default function BookingForm({ site, slotId: initialSlot, onClose, source
 
       {slot && (
         <div className="field">
-          <label>{slots.length > 1 ? '২. ' : '১. '}তারিখ বাছাই করুন</label>
+          <label>কোন দিন আসবেন?</label>
           {dates.length === 0 ? (
             <p className="muted">সামনের দুই সপ্তাহে কোনো দিন খোলা নেই।</p>
           ) : (
-            <div className="date-grid">
-              {dates.map((d) => (
-                <button type="button" key={d.date} disabled={d.left !== null && d.left <= 0}
-                  className={'date-chip' + (d.date === date ? ' on' : '')} onClick={() => setDate(d.date)}>
-                  <span>{fmtDate(d.date)}</span>
-                  <small>{d.left === null ? '' : d.left <= 0 ? 'পূর্ণ' : `${bn(d.left)}টা খালি`}</small>
-                </button>
-              ))}
+            <div className="date-strip">
+              {dates.map((d) => {
+                const p = dayParts(d.date)
+                const full = d.left !== null && d.left <= 0
+                return (
+                  <button type="button" key={d.date} disabled={full}
+                    className={'date-pill' + (d.date === date ? ' on' : '') + (d.left !== null && d.left <= 5 && !full ? ' few' : '')}
+                    onClick={() => { setDate(d.date); setError('') }}>
+                    <span className="dp-day">{p.label}</span>
+                    <span className="dp-num">{p.num}</span>
+                    <span className="dp-left">{d.left === null ? 'খোলা' : full ? 'পূর্ণ' : `${bn(d.left)} খালি`}</span>
+                  </button>
+                )
+              })}
+            </div>
+          )}
+          {chosen && (
+            <div className="preview">
+              আপনার সিরিয়াল হবে আনুমানিক <b>{bn(chosen.used + 1)} নম্বর</b>, সময় <b>{fmtTime(estTime(slot, chosen.used + 1))}</b>
             </div>
           )}
         </div>
@@ -101,25 +153,26 @@ export default function BookingForm({ site, slotId: initialSlot, onClose, source
       {slot && date && (
         <>
           <div className="field">
-            <label>{slots.length > 1 ? '৩. ' : '২. '}রোগীর তথ্য</label>
+            <label>রোগীর তথ্য</label>
             <div className="grid-2">
-              <input placeholder="রোগীর নাম *" value={form.name} onChange={set('name')} />
-              <input placeholder="মোবাইল নম্বর *" inputMode="tel" value={form.phone} onChange={set('phone')} />
-              <input placeholder="বয়স" inputMode="numeric" value={form.age} onChange={set('age')} />
+              <input placeholder="রোগীর নাম *" autoComplete="name" value={form.name} onChange={set('name')} />
+              <input placeholder="মোবাইল নম্বর *" type="tel" inputMode="tel" autoComplete="tel" value={form.phone} onChange={set('phone')} />
+              <input placeholder="বয়স (ঐচ্ছিক)" inputMode="numeric" value={form.age} onChange={set('age')} />
               <select value={form.gender} onChange={set('gender')}>
-                <option value="">লিঙ্গ</option>
+                <option value="">লিঙ্গ (ঐচ্ছিক)</option>
                 <option value="male">পুরুষ</option>
                 <option value="female">মহিলা</option>
                 <option value="other">অন্যান্য</option>
               </select>
             </div>
-            <div className="radio-row">
-              <label><input type="radio" name="pt" checked={form.patientType === 'new'} onChange={() => setForm({ ...form, patientType: 'new' })} /> নতুন রোগী</label>
-              <label><input type="radio" name="pt" checked={form.patientType === 'old'} onChange={() => setForm({ ...form, patientType: 'old' })} /> পুরনো রোগী (রিপোর্ট দেখাতে)</label>
+            <div className="seg">
+              <button type="button" className={form.patientType === 'new' ? 'on' : ''} onClick={() => setForm({ ...form, patientType: 'new' })}>নতুন রোগী</button>
+              <button type="button" className={form.patientType === 'old' ? 'on' : ''} onClick={() => setForm({ ...form, patientType: 'old' })}>রিপোর্ট দেখাতে</button>
             </div>
           </div>
           {error && <div className="alert error">{error}</div>}
           <button className="btn btn-lg block" type="submit">সিরিয়াল নিশ্চিত করুন</button>
+          <p className="muted small center">অনলাইনে সিরিয়াল নিতে কোনো টাকা লাগে না। ফি চেম্বারে দেবেন।</p>
         </>
       )}
       {error && !(slot && date) && <div className="alert error">{error}</div>}
