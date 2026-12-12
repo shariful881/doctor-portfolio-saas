@@ -61,8 +61,8 @@ export default function Home() {
         <div className="container home-hero-grid">
           <div className="hero-copy reveal">
             <span className="eyebrow pill-eyebrow"><Icon name="stethoscope" size={15} />ডাক্তার, চেম্বার ও ছোট ক্লিনিকের জন্য</span>
-            <h1>রোগী <span className="accent">অনলাইনে সিরিয়াল</span> নেবেন, আপনি দেখবেন কে এসেছেন</h1>
-            <p className="lead">১০ মিনিটে নিজের ওয়েবসাইট আর সিরিয়াল ব্যবস্থা। রোগী বাড়ি থেকেই দেখবেন কত নম্বর চলছে, চেম্বারে ভিড় কমবে।</p>
+            <h1>রোগী এখন <span className="accent">গুগলে ডাক্তার খোঁজেন</span>, সিরিয়ালও নেন অনলাইনে</h1>
+            <p className="lead">তাই ডাক্তার হিসেবে নিজের একটা পেশাদার পোর্টফোলিও ওয়েবসাইট এখন জরুরি। চেম্বার সাইটে কয়েক মিনিটেই পাবেন নিজের সাইট আর অনলাইন সিরিয়াল ব্যবস্থা।</p>
             <div className="hero-ctas">
               <Link to="/signup" className="btn btn-lg">ফ্রি শুরু করুন<Icon name="arrow-right" size={18} /></Link>
               <Link to="/d/dr-sample-medicine" className="btn btn-lg ghost"><Icon name="play" size={18} />ডেমো সাইট দেখুন</Link>
@@ -101,13 +101,13 @@ export default function Home() {
                 <div className="ph-btn">সিরিয়াল নিশ্চিত করুন</div>
               </div>
             </div>
-            <div className="float-card fc-1">
-              <span className="fc-icon ok"><Icon name="check" size={16} stroke={2.6} /></span>
-              <div><b>নতুন সিরিয়াল #১৮</b><small>অনলাইনে, এইমাত্র</small></div>
+            <div className="float-card fc-1 fc-search">
+              <span className="fc-icon live"><Icon name="search" size={16} /></span>
+              <div><small>গুগলে খোঁজা হলো</small><b>বগুড়া মেডিসিন ডাক্তার</b></div>
             </div>
             <div className="float-card fc-2">
-              <span className="fc-icon live"><Icon name="hash" size={16} /></span>
-              <div><b>এখন চলছে ১২ নম্বর</b><small>রোগী বাড়ি থেকেই দেখছেন</small></div>
+              <span className="fc-icon ok"><Icon name="check" size={16} stroke={2.6} /></span>
+              <div><b>নতুন সিরিয়াল #১৮</b><small>অনলাইনে, এইমাত্র</small></div>
             </div>
           </div>
         </div>
@@ -120,6 +120,67 @@ export default function Home() {
           <div><b>২৪ ঘণ্টা</b><span>অনলাইন সিরিয়াল খোলা</span></div>
           <div><b>৳০</b><span>রোগীর সিরিয়াল খরচ</span></div>
           <div><b>৯টি</b><span>বিভাগের তৈরি ডিজাইন</span></div>
+        </div>
+      </section>
+
+      {/* কেন এখনই */}
+      <section className="section why">
+        <div className="container">
+          <SectionHead eyebrow="কেন এখনই" title="রোগীর অভ্যাস বদলে গেছে" sub="আগে রোগী আত্মীয়-প্রতিবেশীর কাছে ডাক্তারের খোঁজ নিতেন। এখন হাতের ফোনে গুগলে লিখে খোঁজেন, আর লাইনে না দাঁড়িয়ে অনলাইনে সিরিয়াল নিতে চান।" />
+          <div className="why-grid">
+            <article className="why-card">
+              <div className="why-num">১</div>
+              <h3>রোগী গুগলে ডাক্তার খোঁজেন</h3>
+              <p>রোগের নাম আর এলাকা লিখে খোঁজেন। আপনার নিজের সাইট থাকলে আপনার নাম, ছবি, ডিগ্রি আর চেম্বারের সময় সেখানেই দেখা যায়।</p>
+              <div className="g-mock" aria-label="সার্চ ফলাফলের নমুনা">
+                <div className="g-bar"><Icon name="search" size={16} /><span>বগুড়া হৃদরোগ বিশেষজ্ঞ ডাক্তার</span></div>
+                <div className="g-result">
+                  <div className="g-site">
+                    <img src={photo('cardio.jpg')} alt="" />
+                    <span><b>চেম্বার সাইট</b><small>chambersite.com › dr-aziz</small></span>
+                  </div>
+                  <div className="g-title">ডাঃ মোঃ আজিজুর রহমান | হৃদরোগ বিশেষজ্ঞ, বগুড়া</div>
+                  <div className="g-rating"><span className="g-stars">★★★★★</span> ৪.৯ · রোগীর মত</div>
+                  <p className="g-snip">এমবিবিএস, এমডি (কার্ডিওলজি)। চেম্বার: কলোনি, বগুড়া। রবি থেকে বুধ, বিকাল ৩টা থেকে রাত ৮টা। অনলাইনে সিরিয়াল নিন।</p>
+                  <div className="g-links"><span>অনলাইনে সিরিয়াল</span><span>চেম্বার ও সময়</span><span>পরিচিতি</span></div>
+                </div>
+                <div className="g-result faded">
+                  <div className="g-title">বগুড়ার ডাক্তারদের তালিকা ও ফোন নম্বর</div>
+                  <p className="g-snip">অনেক ডাক্তারের নাম একসাথে, তথ্য কতটা হালনাগাদ বলা কঠিন…</p>
+                </div>
+              </div>
+              <small className="why-note">নমুনা ছবি, কাল্পনিক ডাক্তার।</small>
+            </article>
+
+            <article className="why-card">
+              <div className="why-num">২</div>
+              <h3>রোগী অনলাইনে সিরিয়াল নেন</h3>
+              <p>ফোনে বারবার কল না করে, সাইট থেকেই দিন বেছে নাম আর মোবাইল দিয়ে সিরিয়াল নম্বর পেয়ে যান। আপনার সহকারীর চাপও কমে।</p>
+              <ol className="flow">
+                <li><span className="flow-ic"><Icon name="search" size={20} /></span><div><b>সাইট খুঁজে পান</b><small>গুগল বা ফেসবুক থেকে</small></div></li>
+                <li><span className="flow-ic"><Icon name="calendar" size={20} /></span><div><b>দিন বেছে নাম দেন</b><small>নাম আর মোবাইল নম্বর</small></div></li>
+                <li><span className="flow-ic"><Icon name="hash" size={20} /></span><div><b>সিরিয়াল নম্বর পান</b><small>আনুমানিক সময়সহ</small></div></li>
+                <li><span className="flow-ic done"><Icon name="check" size={20} stroke={2.6} /></span><div><b>সময়মতো চেম্বারে আসেন</b><small>বাড়ি থেকেই দেখেন কত নম্বর চলছে</small></div></li>
+              </ol>
+            </article>
+          </div>
+
+          <div className="must-have">
+            <div className="mh-copy">
+              <span className="mh-ic"><Icon name="award" size={26} /></span>
+              <div>
+                <h3>ডাক্তার হিসেবে নিজের পেশাদার পোর্টফোলিও ওয়েবসাইট এখন জরুরি</h3>
+                <p>এটা আপনার অনলাইন পরিচয়, যেখানে রোগী আপনাকে দেখে ভরসা করেন।</p>
+              </div>
+            </div>
+            <ul className="mh-list">
+              <li><Icon name="badge" size={18} /><span><b>ভরসা তৈরি হয়</b>ডিগ্রি, BMDC নম্বর, অভিজ্ঞতা এক জায়গায়</span></li>
+              <li><Icon name="clock" size={18} /><span><b>সঠিক তথ্য</b>চেম্বারের সময় বদলালে নিজেই ঠিক করে নেন</span></li>
+              <li><Icon name="globe" size={18} /><span><b>নিজের নামে ঠিকানা</b>শুধু ফেসবুক পেজ বা তালিকার উপর নির্ভর নয়</span></li>
+              <li><Icon name="calendar-check" size={18} /><span><b>সিরিয়াল সারাদিন খোলা</b>রাতেও রোগী সিরিয়াল নিতে পারেন</span></li>
+            </ul>
+            <Link to="/signup" className="btn btn-lg light">নিজের সাইট বানান<Icon name="arrow-right" size={18} /></Link>
+          </div>
         </div>
       </section>
 

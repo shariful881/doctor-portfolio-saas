@@ -127,7 +127,12 @@ export default function Signup() {
           <div className="container narrow center">
             <span className="eyebrow">নিবন্ধন · ৩০ দিন ফ্রি</span>
             <h1>নিজের সাইট বানান</h1>
-            <p className="section-sub">কার জন্য সাইট বানাচ্ছেন? পরে যেকোনো সময় বদলানো যাবে।</p>
+            <p className="section-sub">রোগী এখন গুগলে ডাক্তার খোঁজেন আর অনলাইনে সিরিয়াল নেন। নিজের পেশাদার সাইট বানিয়ে নিন, কার জন্য বানাচ্ছেন বেছে শুরু করুন।</p>
+            <div className="signup-points">
+              <span><Icon name="search" size={16} />গুগলে খুঁজলে আপনাকে পাওয়া যাবে</span>
+              <span><Icon name="calendar-check" size={16} />রোগী অনলাইনে সিরিয়াল নেবেন</span>
+              <span><Icon name="award" size={16} />নিজের নামে পেশাদার ওয়েবসাইট</span>
+            </div>
           </div>
           <div className="container kind-grid">
             <button className="kind-card" onClick={() => { setKind('doctor'); setSlots([emptySlot('doctor')]) }}>
